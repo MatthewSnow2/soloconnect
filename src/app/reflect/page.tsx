@@ -1,5 +1,6 @@
 'use client'
 
+import { Suspense } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -7,9 +8,8 @@ import Link from 'next/link'
 import { dailyPrompts, getTodaysPrompt, getRandomPrompt, type Prompt } from '@/lib/prompts'
 import { PromptDisplay } from '@/components/PromptDisplay'
 import { MoodPicker } from '@/components/MoodPicker'
-import { ReflectionCard } from '@/components/ReflectionCard'
 
-export default function ReflectPage() {
+function ReflectContent() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -52,7 +52,7 @@ export default function ReflectPage() {
           prompt: currentPrompt.text,
           content: content.trim(),
           mood,
-          topics: [], // Could extract topics from content later
+          topics: [],
         }),
       })
 
@@ -156,12 +156,10 @@ export default function ReflectPage() {
       </header>
 
       <div className="max-w-md mx-auto px-6 py-6 space-y-6">
-        {/* Prompt */}
         {currentPrompt && (
           <PromptDisplay prompt={currentPrompt} />
         )}
 
-        {/* Mood */}
         <div>
           <label className="block text-sm font-medium text-warmgray-700 mb-2">
             How are you feeling right now?
@@ -169,7 +167,6 @@ export default function ReflectPage() {
           <MoodPicker value={mood} onChange={setMood} />
         </div>
 
-        {/* Content */}
         <div>
           <label className="block text-sm font-medium text-warmgray-700 mb-2">
             Your thoughts
@@ -186,7 +183,6 @@ export default function ReflectPage() {
           </p>
         </div>
 
-        {/* Save */}
         <button
           onClick={handleSave}
           disabled={saving || !content.trim()}
@@ -196,5 +192,17 @@ export default function ReflectPage() {
         </button>
       </div>
     </main>
+  )
+}
+
+export default function ReflectPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-warmgray-50 flex items-center justify-center">
+        <div className="text-warmgray-500">Loading...</div>
+      </div>
+    }>
+      <ReflectContent />
+    </Suspense>
   )
 }
