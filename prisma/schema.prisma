@@ -1,10 +1,11 @@
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
+  url      = "file:./dev.db"
 }
 
 model User {
@@ -27,8 +28,8 @@ model Entry {
   
   prompt    String
   content   String
-  mood      Int      // 1-5 scale
-  topics    String   // JSON array stored as string
+  mood      Int
+  topics    String
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -47,7 +48,7 @@ model SharedPrompt {
   respondedAt     DateTime?
   
   createdAt       DateTime @default(now())
-  expiresAt       DateTime // Links expire after 7 days
+  expiresAt       DateTime
 
   @@index([uniqueCode])
 }
@@ -58,7 +59,7 @@ model ConversationPrep {
   user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   
   templateId     String
-  customizations String   // JSON stored as string
+  customizations String
   notes          String?
   
   createdAt      DateTime @default(now())

@@ -11,10 +11,13 @@
     "test:run": "vitest run",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
+    "db:push:turso": "prisma db push --accept-data-loss",
     "postinstall": "prisma generate"
   },
   "dependencies": {
-    "@prisma/client": "^5.10.0",
+    "@libsql/client": "^0.8.0",
+    "@prisma/adapter-libsql": "^5.22.0",
+    "@prisma/client": "^5.22.0",
     "bcryptjs": "^2.4.3",
     "next": "14.1.0",
     "next-auth": "^4.24.5",
@@ -29,7 +32,7 @@
     "@types/react-dom": "^18.2.18",
     "autoprefixer": "^10.4.17",
     "postcss": "^8.4.33",
-    "prisma": "^5.10.0",
+    "prisma": "^5.22.0",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.3.3",
     "vitest": "^1.2.0"
