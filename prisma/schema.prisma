@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  entries      Entry[]
+  sharedPrompts SharedPrompt[]
+  conversationPreps ConversationPrep[]
+}
+
+model Entry {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  prompt    String
+  content   String
+  mood      Int      // 1-5 scale
+  topics    String   // JSON array stored as string
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+model SharedPrompt {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  uniqueCode      String   @unique
+  prompt          String
+  partnerResponse String?
+  respondedAt     DateTime?
+  
+  createdAt       DateTime @default(now())
+  expiresAt       DateTime // Links expire after 7 days
+
+  @@index([uniqueCode])
+}
+
+model ConversationPrep {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  templateId     String
+  customizations String   // JSON stored as string
+  notes          String?
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
