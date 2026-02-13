@@ -4,6 +4,7 @@ import { useSession, signOut } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import Link from 'next/link'
+import { BottomNav } from '@/components/BottomNav'
 
 export default function SettingsPage() {
   const { data: session, status } = useSession()
@@ -100,27 +101,7 @@ export default function SettingsPage() {
         </p>
       </div>
 
-      {/* Bottom Nav */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-warmgray-100 px-6 py-3">
-        <div className="max-w-md mx-auto flex justify-around">
-          <Link href="/dashboard" className="flex flex-col items-center text-warmgray-500 hover:text-warmgray-700">
-            <span className="text-xl">🏠</span>
-            <span className="text-xs mt-1">Home</span>
-          </Link>
-          <Link href="/reflect" className="flex flex-col items-center text-warmgray-500 hover:text-warmgray-700">
-            <span className="text-xl">📝</span>
-            <span className="text-xs mt-1">Reflect</span>
-          </Link>
-          <Link href="/prepare" className="flex flex-col items-center text-warmgray-500 hover:text-warmgray-700">
-            <span className="text-xl">💬</span>
-            <span className="text-xs mt-1">Prepare</span>
-          </Link>
-          <Link href="/settings" className="flex flex-col items-center text-primary-600">
-            <span className="text-xl">⚙️</span>
-            <span className="text-xs mt-1">Settings</span>
-          </Link>
-        </div>
-      </nav>
+      <BottomNav />
     </main>
   )
 }
